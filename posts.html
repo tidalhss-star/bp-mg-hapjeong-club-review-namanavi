@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>글 목록 · 합정 클럽 룩북</title>
+  <meta name="description" content="합정 클럽 룩북에 올라온 글 목록입니다.">
+  <link rel="canonical" href="https://hapjeong-club-review.namanavi.com/posts.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+ /* ===== RESET & BASE ===== */
+ * {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+ }
+ html {
+ scroll-behavior: smooth;
+ }
+ body {
+ font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+ background-color: #ffffff;
+ color: #111111;
+ line-height: 1.5;
+ -webkit-font-smoothing: antialiased;
+ }
+ a {
+ color: inherit;
+ text-decoration: none;
+ }
+ img, svg {
+ display: block;
+ max-width: 100%;
+ }
+ ul {
+ list-style: none;
+ }
+
+ /* ===== CONTAINER ===== */
+ .container {
+ max-width: 960px;
+ margin: 0 auto;
+ padding: 0 24px;
+ }
+ @media (min-width: 768px) {
+ .container {
+ padding: 0 32px;
+ }
+ }
+
+ /* ===== TYPOGRAPHY ===== */
+ h1, h2, h3, h4 {
+ font-weight: 700;
+ letter-spacing: -0.02em;
+ }
+ h1 {
+ font-size: 2.8rem;
+ line-height: 1.1;
+ margin-bottom: 16px;
+ }
+ h2 {
+ font-size: 2rem;
+ margin-bottom: 24px;
+ border-bottom: 2px solid #111111;
+ padding-bottom: 8px;
+ display: inline-block;
+ }
+ h3 {
+ font-size: 1.25rem;
+ margin-bottom: 8px;
+ }
+ p {
+ margin-bottom: 16px;
+ max-width: 72ch;
+ }
+ .small {
+ font-size: 0.875rem;
+ color: #555;
+ }
+
+ /* ===== SPACE ===== */
+ section {
+ padding: 48px 0;
+ }
+ .section-gap {
+ margin-bottom: 80px;
+ }
+ .grid-gap {
+ gap: 32px;
+ }
+
+ /* ===== BUTTON ===== */
+ .btn {
+ display: inline-block;
+ padding: 12px 32px;
+ background-color: #111111;
+ color: #ffffff;
+ border: 1px solid #111111;
+ font-weight: 600;
+ font-size: 0.95rem;
+ cursor: pointer;
+ transition: all 0.15s ease;
+ text-align: center;
+ }
+ .btn:hover {
+ background-color: #ffffff;
+ color: #111111;
+ }
+ .btn--outline {
+ background: transparent;
+ color: #111111;
+ }
+ .btn--outline:hover {
+ background: #111111;
+ color: #ffffff;
+ }
+
+ /* ===== HEADER / NAV ===== */
+ .site-header {
+ border-bottom: 1px solid #111111;
+ padding: 16px 0;
+ background: #ffffff;
+ position: sticky;
+ top: 0;
+ z-index: 100;
+ }
+ .nav-container {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ }
+ .logo {
+ font-weight: 700;
+ font-size: 1.5rem;
+ letter-spacing: -0.04em;
+ border: 2px solid #111111;
+ padding: 4px 12px;
+ }
+ .nav-links {
+ display: flex;
+ gap: 32px;
+ font-weight: 500;
+ }
+ .nav-links a {
+ position: relative;
+ }
+ .nav-links a::after {
+ content: '';
+ position: absolute;
+ bottom: -4px;
+ left: 0;
+ width: 0;
+ height: 2px;
+ background: #111111;
+ transition: width 0.2s;
+ }
+ .nav-links a:hover::after {
+ width: 100%;
+ }
+ .hamburger {
+ display: none;
+ flex-direction: column;
+ gap: 5px;
+ background: none;
+ border: none;
+ cursor: pointer;
+ padding: 4px;
+ }
+ .hamburger span {
+ display: block;
+ width: 28px;
+ height: 2px;
+ background: #111111;
+ transition: 0.2s;
+ }
+
+ @media (max-width: 768px) {
+ .nav-links {
+ display: none;
+ flex-direction: column;
+ background: #ffffff;
+ position: absolute;
+ top: 68px;
+ left: 0;
+ width: 100%;
+ padding: 24px 32px;
+ border-bottom: 2px solid #111111;
+ gap: 20px;
+ }
+ .nav-links.active {
+ display: flex;
+ }
+ .hamburger {
+ display: flex;
+ }
+ h1 {
+ font-size: 2rem;
+ }
+ h2 {
+ font-size: 1.6rem;
+ }
+ }
+
+ /* ===== HERO ===== */
+ .hero {
+ padding: 80px 0 48px;
+ border-bottom: 2px solid #111111;
+ }
+ .hero-content {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 32px;
+ align-items: center;
+ }
+ .hero-visual {
+ aspect-ratio: 1 / 1.2;
+ background: #111111;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ color: white;
+ font-size: 3rem;
+ font-weight: 700;
+ letter-spacing: -0.02em;
+ position: relative;
+ border: 1px solid #111111;
+ }
+ .hero-visual span {
+ opacity: 0.9;
+ text-align: center;
+ line-height: 1.2;
+ }
+ @media (max-width: 768px) {
+ .hero-content {
+ grid-template-columns: 1fr;
+ }
+ .hero-visual {
+ aspect-ratio: 4 / 3;
+ }
+ }
+
+ /* ===== GRID CARDS ===== */
+ .card-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+ gap: 32px;
+ }
+ .card {
+ border: 1px solid #111111;
+ padding: 24px;
+ background: #ffffff;
+ transition: all 0.15s ease;
+ display: flex;
+ flex-direction: column;
+ }
+ .card:hover {
+ transform: translateY(-2px);
+ border-width: 2px;
+ }
+ .card__image {
+ aspect-ratio: 3 / 4;
+ background: #f0f0f0;
+ margin-bottom: 16px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 2.5rem;
+ border: 1px solid #ddd;
+ }
+ .card__title {
+ font-weight: 700;
+ font-size: 1.1rem;
+ margin-bottom: 4px;
+ }
+ .card__meta {
+ font-size: 0.85rem;
+ color: #555;
+ border-top: 1px solid #eee;
+ margin-top: 12px;
+ padding-top: 12px;
+ }
+ .stars {
+ color: #111111;
+ letter-spacing: 2px;
+ }
+
+ /* ===== UGC REVIEW ===== */
+ .review-card {
+ border: 1px solid #111111;
+ padding: 24px;
+ background: #ffffff;
+ }
+ .review-card__header {
+ display: flex;
+ justify-content: space-between;
+ align-items: baseline;
+ border-bottom: 1px solid #ddd;
+ padding-bottom: 8px;
+ margin-bottom: 12px;
+ }
+ .review-card__name {
+ font-weight: 600;
+ }
+ .review-card__date {
+ font-size: 0.75rem;
+ color: #666;
+ }
+ .review-card__text {
+ font-style: normal;
+ }
+
+ /* ===== DIVIDER ===== */
+ .rule {
+ width: 100%;
+ height: 1px;
+ background: #111111;
+ margin: 0;
+ }
+
+ /* ===== FOOTER ===== */
+ .site-footer {
+ border-top: 1px solid #111111;
+ padding: 32px 0;
+ margin-top: 48px;
+ font-size: 0.85rem;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ flex-wrap: wrap;
+ gap: 16px;
+ }
+ .site-footer a:hover {
+ text-decoration: underline;
+ }
+
+ /* ===== UTILITY ===== */
+ .text-accent {
+ color: #2563eb;
+ }
+ .border-accent {
+ border-color: #2563eb;
+ }
+ .mt-24 {
+ margin-top: 24px;
+ }
+ .mb-16 {
+ margin-bottom: 16px;
+ }
+ .flex {
+ display: flex;
+ }
+ .flex-wrap {
+ flex-wrap: wrap;
+ }
+ .gap-16 {
+ gap: 16px;
+ }
+ .items-center {
+ align-items: center;
+ }
+ .justify-between {
+ justify-content: space-between;
+ }
+ </style>
+  <style data-post-index-reader-style="true">
+div[data-post-index-navigation="true"] { display:block !important; visibility:visible !important; position:fixed; right:16px; bottom:16px; z-index:1001; max-width:calc(100% - 32px); padding:0; text-align:right; }
+div[data-post-index-navigation="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:8px 14px; border:1px solid currentColor; border-radius:6px; background:Canvas; color:CanvasText; text-decoration:none; }
+nav.pager, nav.post-pager, nav[data-site-documents="true"] { display:flex !important; visibility:visible !important; flex-wrap:wrap; gap:12px; padding:16px 0; }
+nav.pager a, nav.post-pager a, nav[data-site-documents="true"] a { display:inline-flex !important; visibility:visible !important; align-items:center; padding:6px 10px; color:inherit; }
+:where(main, article, .content) :where(img), :where(body) > :where(img) { max-width:100%; height:auto; }
+</style>
+  <meta property="og:title" content="글 목록 · 합정 클럽 룩북">
+  <meta property="og:description" content="합정 클럽 룩북에 올라온 글 목록입니다.">
+  <meta property="og:url" content="https://hapjeong-club-review.namanavi.com/posts.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+ <div class="container nav-container">
+ <div class="logo">합정룩북</div>
+ <nav>
+ <ul class="nav-links" id="navLinks">
+ <li><a href="#lookbook">룩북</a></li>
+ <li><a href="#reviews">리뷰</a></li>
+ <li><a href="#contact">연락</a></li>
+ </ul>
+ <button class="hamburger" id="hamburgerBtn" aria-label="메뉴 열기">
+ 
+ </button>
+ </nav>
+ </div>
+ </header>
+    <main>
+      <h1>글 목록</h1>
+      <p>전체 9개</p>
+      <nav data-site-documents="true" aria-label="사이트 문서" style="display:flex;flex-wrap:wrap;gap:12px;padding:16px 0"><a href="about.html">합정 클럽 룩북정보 &amp; 비전</a></nav>
+      <ul class="post-list">
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260705-727.html">눅눅한 비 내리는 밤의 합정 클럽 룩북 연출법</a>
+        <p class="post-item__summary">하늘에 구멍이라도 뚫린 것처럼 비가 쏟아지는 날에는 솔직히 일하기 정말 싫어진다. 이런 궂은날에도 합정 골목의 클럽들 앞에는 우산을 쓴 사람들이 길게 늘어서곤 하던데, 참 대단하다는 생각밖에 안 든</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260719-0270.html">합정 클럽 룩북 분석을 통해 본 합정 셔츠룸 단골들이 뽑은 핫플 매거진의 가격 기준</a>
+        <p class="post-item__summary">합정 클럽 룩북 스타일을 선호하는 트렌드세터들은 단순한 유흥보다 브랜드 가치를 중시하는 경향이 있습니다. 이들은 매번 새로운 장소를 선택할 때 가격 대비 성능을 의미하는 가성비와, 비용 이상의 경험</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0069.html">합정 클럽 룩북 참고하여 합정 노래방 후기 신뢰도 판별하는 법</a>
+        <p class="post-item__summary">화려한 합정 클럽 룩북을 보며 주말 계획을 세우는 것도 좋지만, 때로는 신나는 분위기 속에서 노래 실력을 뽐내고 싶은 날도 있습니다. 합정 지역에서 좋은 노래방을 찾을 때, 수많은 온라인 후기 속에</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0070.html">합정 클럽 룩북으로 비교하는 연남 클럽 가격 판단 기준</a>
+        <p class="post-item__summary">화려한 합정 클럽 룩북을 보며 트렌드를 좇는 것도 좋지만, 조금 더 특별한 분위기를 원한다면 이웃 동네 연남 클럽으로 눈을 돌려보는 것도 좋은 선택입니다. 연남동에는 개성 넘치는 클럽들이 많지만, </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0071.html">합정 클럽 룩북 활용 전, 합정 셔츠룸 예약 실패 절차 피하는 법</a>
+        <p class="post-item__summary">합정 클럽 룩북을 참고하며 신나는 밤을 준비하는 것도 좋지만, 때로는 보다 프라이빗하고 편안한 분위기를 선호하는 경우가 있습니다. 특히 합정 셔츠룸을 방문할 계획이라면, 예약 과정에서 흔히 발생하는</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0072.html">합정 클럽 룩북 참고 후 공덕 가라오케 위치 접근성 체크리스트</a>
+        <p class="post-item__summary">합정 클럽 룩북을 보며 트렌디한 장소들을 탐색하는 것도 좋지만, 때로는 친한 사람들과 함께 노래를 부르며 스트레스를 해소하고 싶을 때가 있습니다. 공덕 지역에서 가라오케를 찾을 때 가장 중요한 요소</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0077.html">합정 클럽 룩북, 연남 유흥 후기 신뢰도 판별 가이드</a>
+        <p class="post-item__summary">합정 클럽 룩북처럼 특정 장소의 분위기를 엿보는 것도 중요하지만, 실제 경험을 바탕으로 한 연남 유흥 정보는 더욱 신중하게 접근해야 합니다. 특히 온라인에 무수히 쏟아지는 후기들은 그 신뢰도를 파악</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/interview-002-13rgd9l.html">합정 클럽 룩북</a>
+        <p class="post-item__summary">합정 지역의 클럽 문화는 홍대나 상수와는 또 다른 독자적인 개성을 지니고 있습니다. 이곳을 방문하는 이들은 자신의 개성을 돋보이게 하면서도 공간의 분위기와 어우러지는 패션을 선택하는 경향이 있습니다</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/normal-3.html">합정 클럽 룩북: 스타일 가이드 및 정보</a>
+        <p class="post-item__summary">합정 지역의 클럽 문화는 서울에서도 독보적인 분위기를 지니고 있으며, 이곳은 다양한 스타일의 패션을 즐기는 이들이 모이는 대표적인 공간으로 알려져 있습니다. 클럽에 방문할 때 어떤 의상을 선택해야 </p>
+      </li>
+      </ul>
+
+    </main>
+  </div>
+</body>
+</html>
